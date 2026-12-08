@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102544">
+    <meta name="description" content="Learn English or German every day with bilingual lessons, pronunciation practice, and bite-sized vocabulary from Linguaversee Academy.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Linguaversee Academy — English and German, one day at a time">
+    <meta property="og:description" content="One useful word. One real-life phrase. Practice English or German with bilingual lessons.">
+    <meta property="og:image" content="favicon.svg">
+    <title>Linguaversee Academy — English, one day at a time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Linguaversee Academy home">
+        <span class="brand-mark" aria-hidden="true">L<span>.</span></span>
+        <span class="brand-name">Linguaversee <strong>Academy</strong></span>
+      </a>
+      <label class="direction-switch">
+        <span class="sr-only">Choose lesson direction</span>
+        <select id="direction-select" aria-label="Choose lesson direction">
+          <option value="en-de">English → Deutsch</option>
+          <option value="de-en">Deutsch → English</option>
+          <option value="en-hi">English → हिन्दी</option>
+          <option value="hi-en">हिन्दी → English</option>
+        </select>
+      </label>
+      <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+        <span class="menu-glyph" aria-hidden="true">☰</span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#library" data-nav="library">Lessons</a>
+        <a href="#sentences" data-nav="sentences">Daily sentences</a>
+        <a href="#progress" data-nav="progress">My progress</a>
+        <a href="#pronunciation" data-nav="pronunciation">Sounds</a>
+        <a href="#favorites" data-nav="favorites">Favorites <span class="nav-count" id="favorite-count">0</span></a>
+        <a href="#about" data-nav="about">About</a>
+      </nav>
+      <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+        <span aria-hidden="true">☾</span>
+      </button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <div class="page-container" id="app" aria-live="polite">
+        <div class="loading-state"><span class="loader" aria-hidden="true"></span><p>Opening your daily lesson…</p></div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#home">Linguaversee Academy</a>
+      <span>Small steps. Stronger language skills. Jeden Tag ein bisschen besser.</span>
+      <a href="https://www.instagram.com/linguaversee_academy" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </footer>
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+    <aside class="chatbot" id="chatbot">
+      <section class="chatbot-panel" id="chatbot-panel" aria-label="Language learning assistant" hidden>
+        <header class="chatbot-header">
+          <div>
+            <strong>Language helper</strong>
+            <span>Offline lesson support</span>
+          </div>
+          <button class="chatbot-close" id="chatbot-close" type="button" aria-label="Close chat">×</button>
+        </header>
+        <div class="chatbot-messages" id="chatbot-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div class="chatbot-prompts" aria-label="Suggested questions">
+          <button type="button" data-chat-prompt="What does hello mean?">What does hello mean?</button>
+          <button type="button" data-chat-prompt="How do I practice pronunciation?">Pronunciation tips</button>
+          <button type="button" data-chat-prompt="Show today's word">Today's word</button>
+        </div>
+        <form class="chatbot-form" id="chatbot-form">
+          <label class="sr-only" for="chatbot-input">Ask the language helper</label>
+          <input id="chatbot-input" name="message" type="text" maxlength="300" placeholder="Ask about a word or lesson…" autocomplete="off" required>
+          <button class="button button-primary" type="submit">Send</button>
+        </form>
+      </section>
+      <button class="chatbot-toggle" id="chatbot-toggle" type="button" aria-expanded="false" aria-controls="chatbot-panel">
+        <span class="chatbot-toggle-icon" aria-hidden="true">✦</span>
+        <span>Ask Lingua</span>
+      </button>
+    </aside>
+  </body>
+</html>
